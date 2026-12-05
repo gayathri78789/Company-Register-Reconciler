@@ -1,0 +1,2 @@
+# Optional acceleration library (pure-Python stdlib fallback works offline with zero dependencies)
+rapidfuzz>=3.6.0,<4.0.0

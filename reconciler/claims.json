@@ -1,0 +1,77 @@
+{
+  "project": "Problem A: The Reconciler",
+  "version": "1.0.0",
+  "status": "ready_for_real_inputs",
+  "missing_essential_inputs": [
+    "register_a.csv",
+    "register_b.csv",
+    "sample_key.csv"
+  ],
+  "architecture": {
+    "normalization": [
+      "NFKD ASCII folding and missing-value canonicalization",
+      "Company legal-suffix extraction and canonicalization",
+      "Business abbreviation expansion and hyphenated compound normalization",
+      "Address suffix, directional, street-number, and ZIP/postcode normalization",
+      "Multi-format flexible date parsing with DD/MM vs MM/DD ambiguity handling",
+      "Registration identifier normalization"
+    ],
+    "blocking": [
+      "Exact registration number index",
+      "Exact normalized core name index",
+      "Acronym index",
+      "IDF-ranked rare token inverted index (frequency-capped)",
+      "Consonant-skeleton and prefix-suffix typo-resilient index",
+      "Postcode-prefix + 3-char name prefix index"
+    ],
+    "scoring_and_resolution": [
+      "Stage-1 prefilter using O(|intersection|) IDF-weighted token Jaccard and trigram Dice",
+      "Stage-2 multi-field adaptive scoring (RapidFuzz when available, pure-Python fallback otherwise)",
+      "Disambiguation penalties for conflicting directionals, ordinals/numbers, regions, registration numbers, and geography",
+      "Deterministic 1-to-1 greedy resolution sorted by (-score, id_a, id_b)"
+    ]
+  },
+  "constraints_verification": {
+    "single_core_enforced": true,
+    "offline_capable": true,
+    "zero_required_external_deps": true,
+    "deterministic_output": true,
+    "output_format": {
+      "columns": 2,
+      "header_row": false,
+      "line_terminator": "LF",
+      "deduplicated": true
+    }
+  },
+  "synthetic_50k_benchmark": {
+    "note": "Measured on synthetic 50,000 x 50,000 company registers (seed=42, pure-Python fallback, single-core env limits); real-dataset evaluation requires register_a.csv, register_b.csv, and sample_key.csv.",
+    "records_a": 50000,
+    "records_b": 50000,
+    "ground_truth_matches": 12000,
+    "total_candidates": 82462,
+    "prefilter_survivors": 31738,
+    "final_matches": 11973,
+    "load_seconds": 17.2274,
+    "index_seconds": 1.5526,
+    "match_seconds": 6.4182,
+    "total_seconds": 25.287,
+    "under_90s_budget": true,
+    "used_rapidfuzz": false,
+    "true_positives": 11973,
+    "false_positives": 0,
+    "false_negatives": 27,
+    "precision": 1.0,
+    "recall": 0.99775,
+    "f1": 0.998874
+  },
+  "real_dataset_evaluation": {
+    "status": "pending_missing_inputs",
+    "matches_csv_generated": false,
+    "true_positives": null,
+    "false_positives": null,
+    "false_negatives": null,
+    "precision": null,
+    "recall": null,
+    "f1": null
+  }
+}

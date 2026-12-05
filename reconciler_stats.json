@@ -1,0 +1,41 @@
+{
+  "records_a": 50000,
+  "records_b": 50000,
+  "total_candidates": 6386120,
+  "prefilter_survivors": 556686,
+  "pairs_above_threshold": 45170,
+  "final_matches": 27990,
+  "load_seconds": 6.4786,
+  "index_seconds": 0.8085,
+  "match_seconds": 119.6711,
+  "total_seconds": 127.0344,
+  "used_rapidfuzz": false,
+  "schema_a": {
+    "record_id": "record_id",
+    "name": "name",
+    "alt_name": null,
+    "reg_number": null,
+    "address": null,
+    "city": "city",
+    "state": null,
+    "postcode": null,
+    "country": "jurisdiction",
+    "date": null,
+    "company_type": null,
+    "domain": null
+  },
+  "schema_b": {
+    "record_id": "record_id",
+    "name": "name",
+    "alt_name": null,
+    "reg_number": null,
+    "address": null,
+    "city": "city",
+    "state": null,
+    "postcode": null,
+    "country": "jurisdiction",
+    "date": null,
+    "company_type": null,
+    "domain": null
+  }
+}

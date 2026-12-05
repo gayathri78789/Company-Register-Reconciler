@@ -1,0 +1,2 @@
+[console_scripts]
+reconciler = reconciler.cli:main

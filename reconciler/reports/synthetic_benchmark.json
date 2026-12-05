@@ -1,0 +1,57 @@
+{
+  "synthetic_dataset": {
+    "records_a": 50000,
+    "records_b": 50000,
+    "ground_truth_matches": 12000,
+    "seed": 42
+  },
+  "performance": {
+    "records_a": 50000,
+    "records_b": 50000,
+    "total_candidates": 82462,
+    "prefilter_survivors": 31738,
+    "pairs_above_threshold": 12243,
+    "final_matches": 11973,
+    "load_seconds": 6.0714,
+    "index_seconds": 1.3158,
+    "match_seconds": 3.2201,
+    "total_seconds": 10.6417,
+    "used_rapidfuzz": false,
+    "schema_a": {
+      "record_id": "record_id",
+      "name": "company_name",
+      "alt_name": null,
+      "reg_number": "registration_number",
+      "address": "address",
+      "city": "city",
+      "state": "state",
+      "postcode": "postcode",
+      "country": "country",
+      "date": "incorporation_date",
+      "company_type": null,
+      "domain": null
+    },
+    "schema_b": {
+      "record_id": "record_id",
+      "name": "company_name",
+      "alt_name": null,
+      "reg_number": "registration_number",
+      "address": "address",
+      "city": "city",
+      "state": "state",
+      "postcode": "postcode",
+      "country": "country",
+      "date": "incorporation_date",
+      "company_type": null,
+      "domain": null
+    }
+  },
+  "evaluation": {
+    "true_positives": 11973,
+    "false_positives": 0,
+    "false_negatives": 27,
+    "precision": 1.0,
+    "recall": 0.99775,
+    "f1": 0.998874
+  }
+}

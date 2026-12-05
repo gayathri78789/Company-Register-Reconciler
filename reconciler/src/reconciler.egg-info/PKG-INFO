@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: reconciler
+Version: 1.0.0
+Summary: Offline single-core entity resolution for company registers
+Requires-Python: >=3.10
+Provides-Extra: fast
+Requires-Dist: rapidfuzz<4.0.0,>=3.6.0; extra == "fast"
